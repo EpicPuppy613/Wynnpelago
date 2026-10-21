@@ -7,6 +7,7 @@ import com.wynntils.models.activities.type.ActivityInfo;
 import com.wynntils.models.activities.type.ActivityStatus;
 import com.wynntils.models.activities.type.ActivityType;
 import com.wynntils.models.lootrun.event.LootrunFinishedEvent;
+import com.wynntils.models.raid.event.RaidEndedEvent;
 import dev.epicpuppy.wynnpelago.Wynnpelago;
 import dev.epicpuppy.wynnpelago.client.WynnpelagoClient;
 import java.util.HashMap;
@@ -140,5 +141,11 @@ public class ContentCheck {
                 break;
             }
         }
+    }
+
+    @SubscribeEvent
+    public void onRaidCompleted(RaidEndedEvent.Completed event) {
+        Wynnpelago.LOGGER.info("Raid: {}", event.getRaid().getRaidKind().getRaidName());
+        WynnpelagoClient.sendCheck("Raid: " + event.getRaid().getRaidKind().getRaidName());
     }
 }
