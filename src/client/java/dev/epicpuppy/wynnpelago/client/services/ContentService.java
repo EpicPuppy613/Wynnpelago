@@ -60,6 +60,12 @@ public class ContentService {
     private static final List<Location> regionless = new ArrayList<>();
 
     @Getter
+    private static final Set<Region> keyRegions = new HashSet<>();
+
+    @Getter
+    private static final Set<Location> keyLocations = new HashSet<>();
+
+    @Getter
     private static String goalObjective = "";
 
     /**
@@ -215,7 +221,9 @@ public class ContentService {
     }
 
     private static void updateLevelAccessibility() {
-        maxLogicalLevel = 121;
+        maxLogicalLevel = LevelUnlock.getMaxLevel();
+        keyRegions.clear();
+        keyLocations.clear();
 
         List<GearUnlock.Type> gearTypes = new ArrayList<>();
         if (ArchipelagoOptions.getGearLockMode() == ArchipelagoOptions.GearLockMode.UNIFIED) {
@@ -258,12 +266,16 @@ public class ContentService {
                 }
 
                 boolean valid = false;
-                for (String region : rule.getRegions()) {
-                    if (region.isBlank()) {
+                for (String regionName : rule.getRegions()) {
+                    if (regionName.isBlank()) {
                         continue;
                     }
 
-                    valid |= ContentService.getRegion(region).isAccessible();
+                    Region region = ContentService.getRegion(regionName);
+                    valid |= region.isAccessible();
+                    if (!region.isAccessible()) {
+                        keyRegions.add(region);
+                    }
                 }
 
                 for (String prereq : rule.getPrereqs()) {
@@ -273,12 +285,14 @@ public class ContentService {
 
                     Location location = locations.get(prereq);
                     valid |= location.isAccessible();
+                    if (!location.isAccessible()) {
+                        keyLocations.add(location);
+                    }
                 }
 
                 if (!valid) {
                     maxLogicalLevel = i - 1;
                     failed = true;
-                    break;
                 }
             }
             if (failed) {

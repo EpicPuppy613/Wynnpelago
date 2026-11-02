@@ -32,6 +32,9 @@ public class ApTrackerFeature extends Feature {
     @Persisted
     private final Config<CustomColor> goalColor = new Config<>(CustomColor.fromInt(0xffbb44));
 
+    @Persisted
+    private final Config<CustomColor> keyColor = new Config<>(CustomColor.fromInt(0xffffff));
+
     public ApTrackerFeature() {
         super(ProfileDefault.onlyDefault());
         RegionState.populateFeature(this);
@@ -67,5 +70,9 @@ public class ApTrackerFeature extends Feature {
 
     public CustomColor getGoalColor() {
         return goalColor.get();
+    }
+
+    public CustomColor getKeyColor() {
+        return keyColor.get();
     }
 }

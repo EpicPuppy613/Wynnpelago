@@ -145,6 +145,10 @@ public class GuildMapRenderer {
                         lines.add(Component.literal("Unlocked, Accessible")
                                 .withColor(RegionState.HAS_AVAILABLE.getColor().asInt()));
                 }
+                if (ContentService.getKeyRegions().contains(region)) {
+                    lines.add(Component.literal("Access might increase the in logic level")
+                            .withColor(RegionState.KEY.getColor().asInt()));
+                }
 
                 lines.add(Component.literal(""));
 
@@ -166,19 +170,13 @@ public class GuildMapRenderer {
                     }
                 }
 
-                String goalObjective = ContentService.getGoalObjective();
-
                 if (!available.isEmpty()) {
                     lines.add(Component.literal(String.format("Available Checks: (%s)", available.size()))
                             .withColor(RegionState.HAS_AVAILABLE.getColor().asInt()));
                     for (Location location : available) {
                         MutableComponent line = Component.literal("- ")
                                 .withColor(RegionState.HAS_AVAILABLE.getColor().asInt())
-                                .append(Component.literal(location.getName()).withStyle(ChatFormatting.GRAY));
-                        if (Objects.equals(location.getName(), goalObjective)) {
-                            line.append(Component.literal(" (Goal)")
-                                    .withColor(RegionState.HAS_GOAL.getColor().asInt()));
-                        }
+                                .append(buildLocationName(location));
                         lines.add(line);
                     }
                     if (!accessible.isEmpty() || !inaccessible.isEmpty()) {
@@ -192,11 +190,7 @@ public class GuildMapRenderer {
                     for (Location location : accessible) {
                         MutableComponent line = Component.literal("- ")
                                 .withColor(RegionState.HAS_IN_LOGIC.getColor().asInt())
-                                .append(Component.literal(location.getName()).withStyle(ChatFormatting.GRAY));
-                        if (Objects.equals(location.getName(), goalObjective)) {
-                            line.append(Component.literal(" (Goal)")
-                                    .withColor(RegionState.HAS_GOAL.getColor().asInt()));
-                        }
+                                .append(buildLocationName(location));
                         lines.add(line);
                     }
                     if (!inaccessible.isEmpty()) {
@@ -210,11 +204,7 @@ public class GuildMapRenderer {
                     for (Location location : inaccessible) {
                         MutableComponent line = Component.literal("- ")
                                 .withColor(RegionState.ACCESSIBLE.getColor().asInt())
-                                .append(Component.literal(location.getName()).withStyle(ChatFormatting.GRAY));
-                        if (Objects.equals(location.getName(), goalObjective)) {
-                            line.append(Component.literal(" (Goal)")
-                                    .withColor(RegionState.HAS_GOAL.getColor().asInt()));
-                        }
+                                .append(buildLocationName(location));
                         lines.add(line);
                     }
                 }
@@ -275,5 +265,28 @@ public class GuildMapRenderer {
                         HorizontalAlignment.LEFT,
                         VerticalAlignment.MIDDLE,
                         TextShadow.OUTLINE);
+    }
+
+    private static Component buildLocationName(Location location) {
+        boolean isGoal = Objects.equals(location.getName(), ContentService.getGoalObjective());
+        boolean isKey = ContentService.getKeyLocations().contains(location);
+
+        int color = Objects.requireNonNull(ChatFormatting.GRAY.getColor());
+
+        if (isKey) {
+            color = RegionState.KEY.getColor().asInt();
+        } else if (isGoal) {
+            color = RegionState.HAS_GOAL.getColor().asInt();
+        }
+
+        MutableComponent name = Component.literal(location.getName()).withColor(color);
+
+        if (isKey) {
+            name.append(Component.literal(" (Key)").withColor(color));
+        } else if (isGoal) {
+            name.append(Component.literal(" (Goal)").withColor(color));
+        }
+
+        return name;
     }
 }

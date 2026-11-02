@@ -16,7 +16,8 @@ public enum RegionState {
     HAS_IN_LOGIC(ApTrackerFeature::getInLogicColor),
     HAS_AVAILABLE(ApTrackerFeature::getAvailableColor),
     COMPLETE(ApTrackerFeature::getCompleteColor),
-    HAS_GOAL(ApTrackerFeature::getGoalColor);
+    HAS_GOAL(ApTrackerFeature::getGoalColor),
+    KEY(ApTrackerFeature::getKeyColor);
 
     private static ApTrackerFeature feature = null;
 

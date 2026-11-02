@@ -14,6 +14,8 @@
     "feature.wynntils.apTracker.inLogicColor.name": "In Logic Color",
     "feature.wynntils.apTracker.inaccessibleColor.description": "Color when unlocked, but inaccessible",
     "feature.wynntils.apTracker.inaccessibleColor.name": "Inaccessible Color",
+    "feature.wynntils.apTracker.keyColor.description": "Color when needed to increase the in logic level",
+    "feature.wynntils.apTracker.keyColor.name": "Key Color",
     "feature.wynntils.apTracker.lockedColor.description": "Color when not yet unlocked",
     "feature.wynntils.apTracker.lockedColor.name": "Locked Color",
     "feature.wynntils.apTracker.name": "Archipelago Tracker",

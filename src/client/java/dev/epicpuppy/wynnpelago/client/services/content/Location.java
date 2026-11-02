@@ -3,6 +3,7 @@ package dev.epicpuppy.wynnpelago.client.services.content;
 import dev.epicpuppy.wynnpelago.client.unlock.GearUnlock;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -33,5 +34,10 @@ public class Location {
         public boolean fulfilled() {
             return GearUnlock.getMaxLevel(type, rarity) >= level;
         }
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, id);
     }
 }

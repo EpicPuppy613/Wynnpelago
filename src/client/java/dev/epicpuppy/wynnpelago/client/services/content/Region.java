@@ -1,6 +1,7 @@
 package dev.epicpuppy.wynnpelago.client.services.content;
 
 import dev.epicpuppy.wynnpelago.client.archipelago.ArchipelagoOptions;
+import dev.epicpuppy.wynnpelago.client.services.ContentService;
 import dev.epicpuppy.wynnpelago.client.services.LevelService;
 import java.util.ArrayList;
 import java.util.List;
@@ -79,6 +80,15 @@ public class Region {
             return RegionState.COMPLETE;
         }
         return RegionState.ACCESSIBLE;
+    }
+
+    public boolean isHoldback() {
+        return ContentService.getKeyRegions().contains(this);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
     }
 
     public record AccessRule(int level, List<Location> prereqs) {}
