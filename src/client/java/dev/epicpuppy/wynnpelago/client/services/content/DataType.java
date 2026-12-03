@@ -19,7 +19,8 @@ public enum DataType {
     RAID("Raid"),
     LOOTRUN("Lootrun"),
     ZONE("Zone"),
-    AREA("Area");
+    AREA("Area"),
+    TIME_TRIAL("Time Trial");
 
     private final String serializedName;
 
