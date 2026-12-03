@@ -26,13 +26,18 @@ public class ContentCheck {
     private static final Pattern CAVE_PATTERN = Pattern.compile("§e§l([A-Za-z '&0-9]+) Rewards\\n§7");
     private static final Pattern DUNGEON_PATTERN =
             Pattern.compile("§6Great job! You've completed the ([A-Za-z '&0-9À\\-]+) Dungeon!");
-    private static final Pattern QUEST_PATTERN =
-            Pattern.compile("^\\s*(?<!Started: )(§e|§a|§#b38fadff)\\s*(?:§l)?([A-Za-z '&0-9]+)");
+    private static final Pattern QUEST_PATTERN = Pattern.compile("§6\\s*\\[Quest Completed]");
+    private static final Pattern QUEST_NAME_PATTERN = Pattern.compile("§e\\s+§l([A-Za-z '&0-9]+)");
     private static final Pattern QUEST_PART_PATTERN = Pattern.compile("^(.+?)(\\d+)$");
     private static final Pattern SECRET_PATTERN = Pattern.compile("§3Secret Discovery: §b([A-Za-z '&0-9,]+)");
+    private static final Pattern RACE_PATTERN = Pattern.compile("§6\\s*§lRace Completed!");
+    private static final Pattern RACE_NAME_PATTERN = Pattern.compile("§7\\s*([A-Za-z '&0-9]+)");
 
     private static final Map<String, String> PART_STRINGS = new HashMap<>();
     private static final Map<String, Vec3> LOOTRUN_CAMPS = new HashMap<>();
+
+    private boolean questCompleted = false;
+    private boolean raceCompleted = false;
 
     static {
         PART_STRINGS.put("1", "I");
@@ -100,17 +105,25 @@ public class ContentCheck {
         }
 
         // Quest & Mini-Quest
-        Matcher quest = QUEST_PATTERN.matcher(text);
-        if (quest.find()) {
-            // If quest ends in a number, send both roman numerals and the number
-            Matcher questPart = QUEST_PART_PATTERN.matcher(quest.group(2).trim());
-            if (questPart.find()) {
-                String questName = (quest.group(1) + PART_STRINGS.getOrDefault(quest.group(2), "")).trim();
-                Wynnpelago.LOGGER.info("*Quest: {}", questName);
-                WynnpelagoClient.sendCheck("Complete: " + questName);
+        if (questCompleted) {
+            Matcher quest = QUEST_NAME_PATTERN.matcher(text);
+            if (quest.find()) {
+                // If quest ends in a number, send both roman numerals and the number
+                Matcher questPart = QUEST_PART_PATTERN.matcher(quest.group(1).trim());
+                if (questPart.find()) {
+                    String questName = (quest.group(1) + PART_STRINGS.getOrDefault(quest.group(1), "")).trim();
+                    Wynnpelago.LOGGER.info("*Quest: {}", questName);
+                    WynnpelagoClient.sendCheck("Complete: " + questName);
+                }
+                Wynnpelago.LOGGER.info("Quest: {}", quest.group(1).trim());
+                WynnpelagoClient.sendCheck("Complete: " + quest.group(1).trim());
             }
-            Wynnpelago.LOGGER.info("Quest: {}", quest.group(2).trim());
-            WynnpelagoClient.sendCheck("Complete: " + quest.group(2).trim());
+            questCompleted = false;
+        } else {
+            Matcher quest = QUEST_PATTERN.matcher(text);
+            if (quest.find()) {
+                questCompleted = true;
+            }
         }
 
         // Secret Discovery
@@ -118,6 +131,21 @@ public class ContentCheck {
         if (secret.find()) {
             Wynnpelago.LOGGER.info("Secret: {}", secret.group(1).trim());
             WynnpelagoClient.sendCheck("Discover: " + secret.group(1).trim());
+        }
+
+        // Time Trial
+        if (raceCompleted) {
+            Matcher race = RACE_NAME_PATTERN.matcher(text);
+            if (race.find()) {
+                Wynnpelago.LOGGER.info("Race: {}", race.group(1).trim());
+                WynnpelagoClient.sendCheck("Race: " + race.group(1).trim());
+            }
+            raceCompleted = false;
+        } else {
+            Matcher race = RACE_PATTERN.matcher(text);
+            if (race.find()) {
+                raceCompleted = true;
+            }
         }
     }
 
