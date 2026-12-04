@@ -41,14 +41,16 @@ public class MaxLevelsOverlay extends TextOverlay {
     @Override
     protected String getTemplate() {
         StringBuilder builder = new StringBuilder();
-        builder.append(WynnFont.asBackgroundFont("Max Levels", CommonColors.WHITE, CustomColor.fromInt(0x009900), "PILL", "PILL"));
+        builder.append(WynnFont.asBackgroundFont(
+                "Max Levels", CommonColors.WHITE, CustomColor.fromInt(0x009900), "PILL", "PILL"));
         builder.append("\n");
         colorFancyText(builder, "2", "Combat ");
         colorFancyText(builder, "a", String.valueOf(LevelUnlock.getMaxLevel()));
         if (ArchipelagoOptions.getGearLockMode() == ArchipelagoOptions.GearLockMode.UNIFIED) {
             gearEntry(builder, "Gear", GearUnlock.Type.GEAR);
         } else if (ArchipelagoOptions.getGearLockMode() == ArchipelagoOptions.GearLockMode.FULL) {
-            builder.append("\n{to_background_text(\"Gear\";from_hex(\"#FFFFFF\");from_hex(\"#009900\");\"PILL\";\"PILL\")}");
+            builder.append(
+                    "\n{to_background_text(\"Gear\";from_hex(\"#FFFFFF\");from_hex(\"#009900\");\"PILL\";\"PILL\")}");
             if (ArchipelagoOptions.getGearRarityMode() == ArchipelagoOptions.GearRarityMode.SEPARATE) {
                 colorFancyText(builder, "e", " U");
                 colorFancyText(builder, "7", " |");
@@ -97,7 +99,7 @@ public class MaxLevelsOverlay extends TextOverlay {
             } else {
                 GearUnlock.Rarity rarity = GearUnlock.RARITY_ORDER.get(index);
                 colorFancyText(builder, rarity.getCode(), " " + GearUnlock.getMaxLevel(type, GearUnlock.Rarity.ALL));
-                colorFancyText(builder, "7",  " (");
+                colorFancyText(builder, "7", " (");
                 colorFancyText(builder, rarity.getCode(), rarity.getShortName());
                 colorFancyText(builder, "7", ")");
             }
