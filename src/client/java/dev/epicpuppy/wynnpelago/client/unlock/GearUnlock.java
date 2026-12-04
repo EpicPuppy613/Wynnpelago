@@ -350,7 +350,7 @@ public class GearUnlock {
         private final Component display;
         private final String key;
         private final String dataName;
-        private final String hex;
+        private final String code;
         private final String shortName;
 
         public static Rarity fromTier(GearTier tier) {

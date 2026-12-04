@@ -96,9 +96,9 @@ public class MaxLevelsOverlay extends TextOverlay {
                 colorFancyText(builder, "7", " " + GearUnlock.getMaxLevel(type, GearUnlock.Rarity.ALL));
             } else {
                 GearUnlock.Rarity rarity = GearUnlock.RARITY_ORDER.get(index);
-                colorFancyText(builder, rarity.getHex(), " " + GearUnlock.getMaxLevel(type, GearUnlock.Rarity.ALL));
+                colorFancyText(builder, rarity.getCode(), " " + GearUnlock.getMaxLevel(type, GearUnlock.Rarity.ALL));
                 colorFancyText(builder, "7",  " (");
-                colorFancyText(builder, rarity.getHex(), rarity.getShortName());
+                colorFancyText(builder, rarity.getCode(), rarity.getShortName());
                 colorFancyText(builder, "7", ")");
             }
         }
