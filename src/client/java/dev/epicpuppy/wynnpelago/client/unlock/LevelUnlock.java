@@ -17,8 +17,8 @@ public class LevelUnlock {
 
     private static String lastSend = null;
 
-    public static synchronized void resetMaxLevel() {
-        maxLevel = 1;
+    public static synchronized void resetMaxLevel(int level) {
+        maxLevel = level;
         lastSend = null;
         enforceMaxLevel(LevelService.getLevel());
     }

@@ -7,6 +7,7 @@ import com.wynntils.models.items.items.game.GearItem;
 import dev.epicpuppy.wynnpelago.client.WynnpelagoClient;
 import dev.epicpuppy.wynnpelago.client.archipelago.ArchipelagoOptions;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +31,13 @@ public class GearUnlock {
     public static GearLevel maxAccessoryLevel = new GearLevel();
     public static GearLevel maxWeaponLevel = new GearLevel();
 
+    private static final List<Rarity> RARITY_ORDER = List.of(Rarity.UNIQUE, Rarity.RARE, Rarity.LEGENDARY);
+    private static final Map<Rarity, Integer> RARITY_ITEMS_REQUIRED =
+            Map.of(Rarity.UNIQUE, 1, Rarity.RARE, 2, Rarity.LEGENDARY, 3);
+    private static int maxGearRarity = 0;
+    private static int maxArmorRarity = 0;
+    private static int maxAccessoryRarity = 0;
+    private static int maxWeaponRarity = 0;
     private static int messageCooldown = 0;
 
     public static int getMaxLevel(Type type, Rarity rarity) {
@@ -59,6 +67,43 @@ public class GearUnlock {
         Rarity rarity;
         if (parts.size() == 2) {
             rarity = Rarity.ALL;
+        } else if (Objects.equals(parts.get(2), "Rarity")) {
+            if (Objects.equals(parts.get(1), "Gear")) {
+                if (maxGearRarity < RARITY_ORDER.size()) {
+                    WynnpelagoClient.sendClientFeedback(Component.literal("You can now use ")
+                            .append(RARITY_ORDER.get(maxGearRarity).getDisplay())
+                            .append(Component.literal(" gear")));
+                    maxGearRarity++;
+                }
+            } else {
+                switch (parts.get(1)) {
+                    case "Armor" -> {
+                        if (maxArmorRarity < RARITY_ORDER.size()) {
+                            WynnpelagoClient.sendClientFeedback(Component.literal("You can now use ")
+                                    .append(RARITY_ORDER.get(maxArmorRarity).getDisplay())
+                                    .append(Component.literal(" armor")));
+                            maxArmorRarity++;
+                        }
+                    }
+                    case "Weapons" -> {
+                        if (maxWeaponRarity < RARITY_ORDER.size()) {
+                            WynnpelagoClient.sendClientFeedback(Component.literal("You can now use ")
+                                    .append(RARITY_ORDER.get(maxWeaponRarity).getDisplay())
+                                    .append(Component.literal(" weapons")));
+                            maxWeaponRarity++;
+                        }
+                    }
+                    case "Accessories" -> {
+                        if (maxAccessoryRarity < RARITY_ORDER.size()) {
+                            WynnpelagoClient.sendClientFeedback(Component.literal("You can now use ")
+                                    .append(RARITY_ORDER.get(maxAccessoryRarity).getDisplay())
+                                    .append(Component.literal(" accessories")));
+                            maxAccessoryRarity++;
+                        }
+                    }
+                }
+            }
+            return;
         } else {
             rarity = switch (parts.get(1)) {
                 case "Rare" -> Rarity.RARE;
@@ -78,35 +123,49 @@ public class GearUnlock {
 
     public static synchronized void increaseMaxLevel(Type type, Rarity rarity) {
         int increment = ArchipelagoOptions.getGearLevelIncrement();
+        boolean progressiveRarity =
+                ArchipelagoOptions.getGearRarityMode() == ArchipelagoOptions.GearRarityMode.PROGRESSIVE;
         switch (type) {
             case GEAR:
                 maxGearLevel.modify(rarity, increment);
-                WynnpelagoClient.sendClientFeedback(Component.literal("Your can now use ")
-                        .append(rarity.getDisplay())
+                WynnpelagoClient.sendClientFeedback(Component.literal("You can now use ")
+                        .append(
+                                progressiveRarity
+                                        ? Component.literal("unlocked").withStyle(ChatFormatting.GOLD)
+                                        : rarity.getDisplay())
                         .append(" gear up to level ")
                         .append(Component.literal(String.valueOf(maxGearLevel.getMax(rarity)))
                                 .withStyle(ChatFormatting.BLUE)));
                 break;
             case ARMOR:
                 maxArmorLevel.modify(rarity, increment);
-                WynnpelagoClient.sendClientFeedback(Component.literal("Your can now use ")
-                        .append(rarity.getDisplay())
+                WynnpelagoClient.sendClientFeedback(Component.literal("You can now use ")
+                        .append(
+                                progressiveRarity
+                                        ? Component.literal("unlocked").withStyle(ChatFormatting.GOLD)
+                                        : rarity.getDisplay())
                         .append(" armor up to level ")
                         .append(Component.literal(String.valueOf(maxArmorLevel.getMax(rarity)))
                                 .withStyle(ChatFormatting.BLUE)));
                 break;
             case ACCESSORY:
                 maxAccessoryLevel.modify(rarity, increment);
-                WynnpelagoClient.sendClientFeedback(Component.literal("Your can now use ")
-                        .append(rarity.getDisplay())
+                WynnpelagoClient.sendClientFeedback(Component.literal("You can now use ")
+                        .append(
+                                progressiveRarity
+                                        ? Component.literal("unlocked").withStyle(ChatFormatting.GOLD)
+                                        : rarity.getDisplay())
                         .append(" accessories up to level ")
                         .append(Component.literal(String.valueOf(maxAccessoryLevel.getMax(rarity)))
                                 .withStyle(ChatFormatting.BLUE)));
                 break;
             case WEAPON:
                 maxWeaponLevel.modify(rarity, increment);
-                WynnpelagoClient.sendClientFeedback(Component.literal("Your can now use ")
-                        .append(rarity.getDisplay())
+                WynnpelagoClient.sendClientFeedback(Component.literal("You can now use ")
+                        .append(
+                                progressiveRarity
+                                        ? Component.literal("unlocked").withStyle(ChatFormatting.GOLD)
+                                        : rarity.getDisplay())
                         .append(" weapons up to level ")
                         .append(Component.literal(String.valueOf(maxWeaponLevel.getMax(rarity)))
                                 .withStyle(ChatFormatting.BLUE)));
@@ -132,7 +191,25 @@ public class GearUnlock {
         if (type == null) {
             return true;
         }
-        int maxLevel = getMaxLevel(type, Rarity.fromTier(gearItem.getGearTier()));
+        Rarity rarity = Rarity.fromTier(gearItem.getGearTier());
+        int maxLevel = getMaxLevel(type, rarity);
+        if (ArchipelagoOptions.getGearRarityMode() == ArchipelagoOptions.GearRarityMode.PROGRESSIVE) {
+            if (ArchipelagoOptions.getGearLockMode() == ArchipelagoOptions.GearLockMode.UNIFIED) {
+                if (RARITY_ITEMS_REQUIRED.getOrDefault(rarity, 999) > maxGearRarity) {
+                    maxLevel = 0;
+                }
+            } else {
+                int rarityUnlocked = switch (type) {
+                    case ARMOR -> maxArmorRarity;
+                    case WEAPON -> maxWeaponRarity;
+                    case ACCESSORY -> maxAccessoryRarity;
+                    default -> 0;
+                };
+                if (RARITY_ITEMS_REQUIRED.getOrDefault(rarity, 999) > rarityUnlocked) {
+                    maxLevel = 0;
+                }
+            }
+        }
         if (gearItem.getLevel() > maxLevel) {
             if (messageCooldown <= 0) {
                 WynnpelagoClient.sendClientMessage(WynnpelagoClient.getWPPrefix()
@@ -192,7 +269,7 @@ public class GearUnlock {
             if (rarity == null) {
                 return Integer.MAX_VALUE;
             }
-            if (ArchipelagoOptions.isSingleGearTier()) {
+            if (ArchipelagoOptions.getGearRarityMode() != ArchipelagoOptions.GearRarityMode.SEPARATE) {
                 return unique;
             }
             return switch (rarity) {
@@ -203,7 +280,7 @@ public class GearUnlock {
         }
 
         void modify(Rarity rarity, int amount) {
-            if (ArchipelagoOptions.isSingleGearTier()) {
+            if (ArchipelagoOptions.getGearRarityMode() != ArchipelagoOptions.GearRarityMode.SEPARATE) {
                 unique += amount;
                 return;
             }

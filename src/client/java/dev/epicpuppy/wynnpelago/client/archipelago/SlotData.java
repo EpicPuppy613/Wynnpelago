@@ -13,8 +13,10 @@ public record SlotData(
         @SerializedName("locked_region_enforcement") int lockedRegionEnforcement,
         @SerializedName("locked_region_countdown") int lockedRegionCountdown,
 
+        @SerializedName("starting_max_level") int startingMaxLevel,
         @SerializedName("level_increment") int levelIncrement,
         @SerializedName("gear_lock_mode") int gearLockMode,
+        @SerializedName("gear_rarity_mode") int gearRarityMode,
         @SerializedName("single_gear_rarity") int singleGearRarity,
         @SerializedName("gear_level_increment") int gearLevelIncrement,
 

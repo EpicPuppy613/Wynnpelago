@@ -38,13 +38,16 @@ public class ArchipelagoOptions {
     // -- Levels & Gear Lock --
 
     @Getter
+    private static int startingMaxLevel = 1;
+
+    @Getter
     private static int levelIncrement = 1;
 
     @Getter
     private static GearLockMode gearLockMode = GearLockMode.OFF;
 
     @Getter
-    private static boolean singleGearTier = false;
+    private static GearRarityMode gearRarityMode = GearRarityMode.SEPARATE;
 
     @Getter
     private static int gearLevelIncrement = 5;
@@ -131,9 +134,14 @@ public class ArchipelagoOptions {
         lockedRegionCountdown = data.lockedRegionCountdown();
 
         // Levels & Gear Lock
+        startingMaxLevel = Math.max(data.startingMaxLevel(), 1);
         levelIncrement = data.levelIncrement();
         gearLockMode = GearLockMode.fromId(data.gearLockMode());
-        singleGearTier = data.singleGearRarity() == 1;
+        if (data.singleGearRarity() > 0) {
+            gearRarityMode = GearRarityMode.SINGLE;
+        } else {
+            gearRarityMode = GearRarityMode.fromId(data.gearRarityMode());
+        }
         gearLevelIncrement = data.gearLevelIncrement();
 
         // Checks
@@ -233,7 +241,25 @@ public class ArchipelagoOptions {
                     return value;
                 }
             }
-            throw new IllegalArgumentException("Unknown gear class id: " + id);
+            throw new IllegalArgumentException("Unknown gear lock id: " + id);
+        }
+    }
+
+    @RequiredArgsConstructor
+    public enum GearRarityMode {
+        SEPARATE(0),
+        SINGLE(1),
+        PROGRESSIVE(2);
+
+        private final int id;
+
+        public static GearRarityMode fromId(int id) {
+            for (GearRarityMode value : values()) {
+                if (value.id == id) {
+                    return value;
+                }
+            }
+            throw new IllegalArgumentException("Unknown gear rarity id: " + id);
         }
     }
 }

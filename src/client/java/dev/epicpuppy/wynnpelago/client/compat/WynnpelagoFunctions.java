@@ -42,7 +42,7 @@ public class WynnpelagoFunctions {
     public static class WpIsGearLockRarityMode extends Function<Boolean> {
         @Override
         public Boolean getValue(FunctionArguments functionArguments) {
-            return !ArchipelagoOptions.isSingleGearTier();
+            return ArchipelagoOptions.getGearRarityMode() == ArchipelagoOptions.GearRarityMode.SEPARATE;
         }
     }
 
