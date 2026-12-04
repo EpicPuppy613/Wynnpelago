@@ -66,6 +66,9 @@ public class ContentService {
     private static final Set<Location> keyLocations = new HashSet<>();
 
     @Getter
+    private static boolean cappedByGear = false;
+
+    @Getter
     private static String goalObjective = "";
 
     /**
@@ -224,6 +227,7 @@ public class ContentService {
         maxLogicalLevel = LevelUnlock.getMaxLevel();
         keyRegions.clear();
         keyLocations.clear();
+        cappedByGear = false;
 
         List<GearUnlock.Type> gearTypes = new ArrayList<>();
         if (ArchipelagoOptions.getGearLockMode() == ArchipelagoOptions.GearLockMode.UNIFIED) {
@@ -251,6 +255,7 @@ public class ContentService {
 
                 if (!hasAccess) {
                     maxLogicalLevel = i - 1;
+                    cappedByGear = true;
                     break;
                 }
             }

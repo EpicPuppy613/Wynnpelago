@@ -50,6 +50,9 @@ public class ArchipelagoOptions {
     private static GearRarityMode gearRarityMode = GearRarityMode.SEPARATE;
 
     @Getter
+    private static int startingGearLevel = 0;
+
+    @Getter
     private static int gearLevelIncrement = 5;
 
     // -- Checks --
@@ -142,6 +145,7 @@ public class ArchipelagoOptions {
         } else {
             gearRarityMode = GearRarityMode.fromId(data.gearRarityMode());
         }
+        startingGearLevel = data.startingGearLevel();
         gearLevelIncrement = data.gearLevelIncrement();
 
         // Checks

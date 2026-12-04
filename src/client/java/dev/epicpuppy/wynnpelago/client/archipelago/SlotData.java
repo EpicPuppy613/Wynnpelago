@@ -18,6 +18,7 @@ public record SlotData(
         @SerializedName("gear_lock_mode") int gearLockMode,
         @SerializedName("gear_rarity_mode") int gearRarityMode,
         @SerializedName("single_gear_rarity") int singleGearRarity,
+        @SerializedName("starting_gear_level") int startingGearLevel,
         @SerializedName("gear_level_increment") int gearLevelIncrement,
 
         @SerializedName("quest_checks") int questChecks,

@@ -35,7 +35,7 @@ public class ConnectionHandler {
             ContentService.fullReloadData(Minecraft.getInstance().getResourceManager());
             WynnpelagoClient.connect();
             LevelUnlock.resetMaxLevel(ArchipelagoOptions.getStartingMaxLevel());
-            GearUnlock.resetMaxLevels();
+            GearUnlock.resetMaxLevels(ArchipelagoOptions.getStartingGearLevel());
             TerritoryUnlock.resetUnlocked();
             TerritoryCheck.resetVisited();
             WynnpelagoClient.sendClientMessage(WynnpelagoClient.getWPPrefix()

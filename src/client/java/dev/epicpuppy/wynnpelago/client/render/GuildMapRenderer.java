@@ -65,12 +65,27 @@ public class GuildMapRenderer {
                         VerticalAlignment.TOP,
                         TextShadow.OUTLINE);
 
+        if (ContentService.isCappedByGear()) {
+            Component gearCap = Component.literal("Limited by your gear availability")
+                    .withColor(RegionState.KEY.getColor().asInt());
+            FontRenderer.getInstance()
+                    .renderText(
+                            guiGraphics,
+                            StyledText.fromComponent(gearCap),
+                            renderXOffset,
+                            renderYOffset + 20,
+                            CommonColors.WHITE,
+                            HorizontalAlignment.LEFT,
+                            VerticalAlignment.TOP,
+                            TextShadow.OUTLINE);
+        }
+
         List<Location> additionalLocations = ContentService.getRegionless().stream()
                 .filter(l -> !l.isCollected() && l.isAccessible())
                 .toList();
 
         if (!additionalLocations.isEmpty()) {
-            int yOffset = 30;
+            int yOffset = 35;
 
             FontRenderer.getInstance()
                     .renderText(

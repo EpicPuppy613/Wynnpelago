@@ -30,10 +30,10 @@ public class GearUnlock {
     public static final Map<Rarity, Integer> RARITY_ITEMS_REQUIRED =
             Map.of(Rarity.UNIQUE, 1, Rarity.RARE, 2, Rarity.LEGENDARY, 3);
 
-    public static GearLevel maxGearLevel = new GearLevel();
-    public static GearLevel maxArmorLevel = new GearLevel();
-    public static GearLevel maxAccessoryLevel = new GearLevel();
-    public static GearLevel maxWeaponLevel = new GearLevel();
+    public static GearLevel maxGearLevel = new GearLevel(0);
+    public static GearLevel maxArmorLevel = new GearLevel(0);
+    public static GearLevel maxAccessoryLevel = new GearLevel(0);
+    public static GearLevel maxWeaponLevel = new GearLevel(0);
 
     public static int maxGearRarity = 0;
     public static int maxArmorRarity = 0;
@@ -57,11 +57,11 @@ public class GearUnlock {
         };
     }
 
-    public static synchronized void resetMaxLevels() {
-        maxGearLevel = new GearLevel();
-        maxArmorLevel = new GearLevel();
-        maxAccessoryLevel = new GearLevel();
-        maxWeaponLevel = new GearLevel();
+    public static synchronized void resetMaxLevels(int level) {
+        maxGearLevel = new GearLevel(level);
+        maxArmorLevel = new GearLevel(level);
+        maxAccessoryLevel = new GearLevel(level);
+        maxWeaponLevel = new GearLevel(level);
     }
 
     public static void processIncrease(String item) {
@@ -267,10 +267,10 @@ public class GearUnlock {
         private int rare;
         private int legendary;
 
-        public GearLevel() {
-            unique = 0;
-            rare = 0;
-            legendary = 0;
+        public GearLevel(int level) {
+            unique = level;
+            rare = level;
+            legendary = level;
         }
 
         int getMax(Rarity rarity) {
