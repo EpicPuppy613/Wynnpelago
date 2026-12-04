@@ -240,7 +240,7 @@ public class ContentService {
                 boolean hasAccess = true;
 
                 for (GearUnlock.Type type : gearTypes) {
-                    if (ArchipelagoOptions.getGearRarityMode() != ArchipelagoOptions.GearRarityMode.SINGLE) {
+                    if (ArchipelagoOptions.getGearRarityMode() != ArchipelagoOptions.GearRarityMode.SEPARATE) {
                         hasAccess &= GearUnlock.getMaxLevel(type, GearUnlock.Rarity.ALL) >= i;
                     } else {
                         hasAccess &= GearUnlock.getMaxLevel(type, GearUnlock.Rarity.UNIQUE) >= i

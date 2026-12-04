@@ -34,7 +34,7 @@ public class TerritoryPoiMixin {
         if (region.isContainsGoal()) {
             newColors.add(RegionState.HAS_GOAL.getColor());
         }
-        if (region.isHoldback()) {
+        if (!region.isAccessible() && (region.isKey() || region.containsKey())) {
             newColors.add(RegionState.KEY.getColor());
         }
         return List.copyOf(newColors);

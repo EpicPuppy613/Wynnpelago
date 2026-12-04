@@ -145,9 +145,19 @@ public class GuildMapRenderer {
                         lines.add(Component.literal("Unlocked, Accessible")
                                 .withColor(RegionState.HAS_AVAILABLE.getColor().asInt()));
                 }
-                if (ContentService.getKeyRegions().contains(region)) {
-                    lines.add(Component.literal("Access might increase the in logic level")
-                            .withColor(RegionState.KEY.getColor().asInt()));
+
+                if (!region.isAccessible()) {
+                    if (region.containsKey()) {
+                        lines.add(Component.literal("Contains Key Check")
+                                .withColor(RegionState.KEY.getColor().asInt()));
+                        lines.add(Component.literal("The key check might increase the in logic level")
+                                .withStyle(ChatFormatting.GRAY));
+                    } else if (region.isKey()) {
+                        lines.add(Component.literal("Key Region")
+                                .withColor(RegionState.KEY.getColor().asInt()));
+                        lines.add(Component.literal("Access might increase the in logic level")
+                                .withStyle(ChatFormatting.GRAY));
+                    }
                 }
 
                 lines.add(Component.literal(""));
@@ -234,11 +244,12 @@ public class GuildMapRenderer {
 
         for (Component line : lines) {
             FontRenderer.getInstance()
-                    .renderText(
+                    .renderScrollingText(
                             guiGraphics,
                             StyledText.fromComponent(line),
                             10.0F + (float) xOffset,
                             renderYOffset,
+                            textureWidth - 20,
                             CommonColors.WHITE,
                             HorizontalAlignment.LEFT,
                             VerticalAlignment.TOP,

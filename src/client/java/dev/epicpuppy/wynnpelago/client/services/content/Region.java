@@ -82,7 +82,15 @@ public class Region {
         return RegionState.ACCESSIBLE;
     }
 
-    public boolean isHoldback() {
+    public boolean containsKey() {
+        boolean result = false;
+        for (Location location : locations) {
+            result |= ContentService.getKeyLocations().contains(location);
+        }
+        return result;
+    }
+
+    public boolean isKey() {
         return ContentService.getKeyRegions().contains(this);
     }
 
