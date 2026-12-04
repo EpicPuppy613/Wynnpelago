@@ -39,10 +39,17 @@ public class WynnpelagoFunctions {
         }
     }
 
-    public static class WpIsGearLockRarityMode extends Function<Boolean> {
+    public static class WpIsGearLockRaritySeparate extends Function<Boolean> {
         @Override
         public Boolean getValue(FunctionArguments functionArguments) {
             return ArchipelagoOptions.getGearRarityMode() == ArchipelagoOptions.GearRarityMode.SEPARATE;
+        }
+    }
+
+    public static class WpIsGearLockRarityProgressive extends Function<Boolean> {
+        @Override
+        public Boolean getValue(FunctionArguments functionArguments) {
+            return ArchipelagoOptions.getGearRarityMode() == ArchipelagoOptions.GearRarityMode.PROGRESSIVE;
         }
     }
 
@@ -58,8 +65,28 @@ public class WynnpelagoFunctions {
 
         @Override
         public FunctionArguments.Builder getArgumentsBuilder() {
-            return new FunctionArguments.OptionalArgumentBuilder(
+            return new FunctionArguments.RequiredArgumentBuilder(
                     List.of(new Argument<>("type", String.class, ""), new Argument<>("rarity", String.class, "")));
+        }
+    }
+
+    public static class WpGearRarity extends Function<Integer> {
+        @Override
+        public Integer getValue(FunctionArguments functionArguments) {
+            GearUnlock.Type type = GearUnlock.Type.fromKey(
+                    functionArguments.getArgument("type").getStringValue());
+            return switch (type) {
+                case GEAR -> GearUnlock.maxGearRarity;
+                case ARMOR -> GearUnlock.maxArmorRarity;
+                case WEAPON -> GearUnlock.maxWeaponRarity;
+                case ACCESSORY -> GearUnlock.maxAccessoryRarity;
+                case null -> 0;
+            };
+        }
+
+        @Override
+        public FunctionArguments.Builder getArgumentsBuilder() {
+            return new FunctionArguments.RequiredArgumentBuilder(List.of(new Argument<>("type", String.class, "")));
         }
     }
 }

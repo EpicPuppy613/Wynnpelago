@@ -20,7 +20,9 @@ public abstract class FunctionManagerMixin {
         registerFunction(new WynnpelagoFunctions.WpMaxLevelFunction());
         registerFunction(new WynnpelagoFunctions.WpIsGearLockEnabled());
         registerFunction(new WynnpelagoFunctions.WpIsGearLockTypeMode());
-        registerFunction(new WynnpelagoFunctions.WpIsGearLockRarityMode());
+        registerFunction(new WynnpelagoFunctions.WpIsGearLockRaritySeparate());
+        registerFunction(new WynnpelagoFunctions.WpIsGearLockRarityProgressive());
         registerFunction(new WynnpelagoFunctions.WpGearLevel());
+        registerFunction(new WynnpelagoFunctions.WpGearRarity());
     }
 }

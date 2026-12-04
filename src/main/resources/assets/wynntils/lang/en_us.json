@@ -33,7 +33,10 @@
     "function.wynntils.wpGearLevel.argument.type": "The gear type, must be one of 'gear', 'armor', 'accessories', or 'weapons'",
     "function.wynntils.wpGearLevel.description": "[Wynnpelago] Gets max gear level of a certain type and rarity",
     "function.wynntils.wpIsGearLockEnabled.description": "[Wynnpelago] Gets if gear lock mode is current enabled",
-    "function.wynntils.wpIsGearLockRarityMode.description": "[Wynnpelago] Gets if gear rarities (unique, rare, legendary+) are separate for gear lock",
+    "function.wynntils.wpIsGearLockRaritySeparate.description": "[Wynnpelago] Gets if gear rarities (unique, rare, legendary+) are separate for gear lock",
+    "function.wynntils.wpIsGearLockRarityProgressive.description": "[Wynnpelago] Gets if gear rarities (unique, rare, legendary+) are progressive for gear lock",
     "function.wynntils.wpIsGearLockTypeMode.description": "[Wynnpelago] Gets if gear types (armor, accessories, weapons) are separate for gear lock",
-    "function.wynntils.wpMaxLevel.description": "[Wynnpelago] Gets the current max level"
+    "function.wynntils.wpMaxLevel.description": "[Wynnpelago] Gets the current max level",
+    "function.wynntils.wpGearRarity.description": "[Wynnpelago] Gets the current gear rarity (for progressive gear rarity mode)",
+    "function.wynntils.wpGearRarity.argument.type": "The gear type, must be one of 'gear', 'armor', 'accessories', or 'weapons'"
 }

@@ -26,18 +26,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class GearUnlock {
+    public static final List<Rarity> RARITY_ORDER = List.of(Rarity.UNIQUE, Rarity.RARE, Rarity.LEGENDARY);
+    public static final Map<Rarity, Integer> RARITY_ITEMS_REQUIRED =
+            Map.of(Rarity.UNIQUE, 1, Rarity.RARE, 2, Rarity.LEGENDARY, 3);
+
     public static GearLevel maxGearLevel = new GearLevel();
     public static GearLevel maxArmorLevel = new GearLevel();
     public static GearLevel maxAccessoryLevel = new GearLevel();
     public static GearLevel maxWeaponLevel = new GearLevel();
 
-    private static final List<Rarity> RARITY_ORDER = List.of(Rarity.UNIQUE, Rarity.RARE, Rarity.LEGENDARY);
-    private static final Map<Rarity, Integer> RARITY_ITEMS_REQUIRED =
-            Map.of(Rarity.UNIQUE, 1, Rarity.RARE, 2, Rarity.LEGENDARY, 3);
-    private static int maxGearRarity = 0;
-    private static int maxArmorRarity = 0;
-    private static int maxAccessoryRarity = 0;
-    private static int maxWeaponRarity = 0;
+    public static int maxGearRarity = 0;
+    public static int maxArmorRarity = 0;
+    public static int maxAccessoryRarity = 0;
+    public static int maxWeaponRarity = 0;
+
     private static int messageCooldown = 0;
 
     public static int getMaxLevel(Type type, Rarity rarity) {
@@ -191,21 +193,27 @@ public class GearUnlock {
         if (type == null) {
             return true;
         }
+
         Rarity rarity = Rarity.fromTier(gearItem.getGearTier());
+        if (rarity == null) {
+            return true;
+        }
+
         int maxLevel = getMaxLevel(type, rarity);
         if (ArchipelagoOptions.getGearRarityMode() == ArchipelagoOptions.GearRarityMode.PROGRESSIVE) {
             if (ArchipelagoOptions.getGearLockMode() == ArchipelagoOptions.GearLockMode.UNIFIED) {
-                if (RARITY_ITEMS_REQUIRED.getOrDefault(rarity, 999) > maxGearRarity) {
+                if (RARITY_ITEMS_REQUIRED.get(rarity) > maxGearRarity) {
                     maxLevel = 0;
                 }
             } else {
-                int rarityUnlocked = switch (type) {
-                    case ARMOR -> maxArmorRarity;
-                    case WEAPON -> maxWeaponRarity;
-                    case ACCESSORY -> maxAccessoryRarity;
-                    default -> 0;
-                };
-                if (RARITY_ITEMS_REQUIRED.getOrDefault(rarity, 999) > rarityUnlocked) {
+                int rarityUnlocked =
+                        switch (type) {
+                            case ARMOR -> maxArmorRarity;
+                            case WEAPON -> maxWeaponRarity;
+                            case ACCESSORY -> maxAccessoryRarity;
+                            default -> 0;
+                        };
+                if (RARITY_ITEMS_REQUIRED.get(rarity) > rarityUnlocked) {
                     maxLevel = 0;
                 }
             }
@@ -334,14 +342,16 @@ public class GearUnlock {
     @RequiredArgsConstructor
     @Getter
     public enum Rarity {
-        ALL(Component.literal("Unique+").withStyle(ChatFormatting.GOLD), "all", ""),
-        UNIQUE(Component.literal("Unique").withStyle(ChatFormatting.YELLOW), "unique", "Unique"),
-        RARE(Component.literal("Rare").withStyle(ChatFormatting.LIGHT_PURPLE), "rare", "Rare"),
-        LEGENDARY(Component.literal("Legendary+").withStyle(ChatFormatting.AQUA), "legendary", "Legendary+");
+        ALL(Component.literal("Unique+").withStyle(ChatFormatting.GOLD), "all", "", "6", ""),
+        UNIQUE(Component.literal("Unique").withStyle(ChatFormatting.YELLOW), "unique", "Unique", "e", "U"),
+        RARE(Component.literal("Rare").withStyle(ChatFormatting.LIGHT_PURPLE), "rare", "Rare", "d", "R"),
+        LEGENDARY(Component.literal("Legendary+").withStyle(ChatFormatting.AQUA), "legendary", "Legendary+", "b", "L+");
 
         private final Component display;
         private final String key;
         private final String dataName;
+        private final String hex;
+        private final String shortName;
 
         public static Rarity fromTier(GearTier tier) {
             return switch (tier) {
