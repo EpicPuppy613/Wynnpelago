@@ -29,6 +29,7 @@ public class ContentCheck {
     private static final Pattern QUEST_PATTERN = Pattern.compile("§6\\s*\\[Quest Completed]");
     private static final Pattern QUEST_NAME_PATTERN = Pattern.compile("§e\\s*§l([A-Za-z '&0-9\\-]+)");
     private static final Pattern QUEST_PART_PATTERN = Pattern.compile("^(.+?)(\\d+)$");
+    private static final Pattern MINI_QUEST_PATTERN = Pattern.compile("(?:§a\\s*§l|§#b38fadff\\s*)([A-Za-z '&0-9]+)");
     private static final Pattern SECRET_PATTERN = Pattern.compile("§3Secret Discovery: §b([A-Za-z '&0-9,]+)");
     private static final Pattern RACE_PATTERN = Pattern.compile("§6\\s*§lRace Completed!");
     private static final Pattern RACE_NAME_PATTERN = Pattern.compile("§7\\s*([A-Za-z '&0-9\\-]+)");
@@ -104,7 +105,7 @@ public class ContentCheck {
                     "Complete: " + dungeon.group(1).replace("ÀÀÀ", " ").trim());
         }
 
-        // Quest & Mini-Quest
+        // Quest
         if (questCompleted) {
             Matcher quest = QUEST_NAME_PATTERN.matcher(text);
             if (quest.find()) {
@@ -124,6 +125,13 @@ public class ContentCheck {
             if (quest.find()) {
                 questCompleted = true;
             }
+        }
+
+        // Mini-Quest
+        Matcher miniQuest = MINI_QUEST_PATTERN.matcher(text);
+        if (miniQuest.find()) {
+            Wynnpelago.LOGGER.info("Mini-Quest: {}", miniQuest.group(1).trim());
+            WynnpelagoClient.sendCheck("Complete: " + miniQuest.group(1).trim());
         }
 
         // Secret Discovery
