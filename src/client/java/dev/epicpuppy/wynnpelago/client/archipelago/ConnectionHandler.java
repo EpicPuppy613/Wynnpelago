@@ -16,7 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 public class ConnectionHandler {
-    public static final Set<String> VALID_APWORLD_VERSIONS = Set.of("0.4.7", "0.5.0");
+    public static final Set<String> VALID_APWORLD_VERSIONS = Set.of("0.4.7", "0.5.0", "0.5.1");
 
     @ArchipelagoEventListener
     public static void onConnected(ConnectionResultEvent event) {
