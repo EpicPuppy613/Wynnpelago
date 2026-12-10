@@ -625,12 +625,20 @@ public class ContentService {
                         }
                         yield location.getLevel() + ArchipelagoOptions.getExtraContentLevels();
                     }
+                    case RAID -> {
+                        Location location = locations.getOrDefault(ArchipelagoOptions.getGoalRaid(), null);
+                        if (location == null) {
+                            throw new RuntimeException("Could not get raid info");
+                        }
+                        yield location.getLevel() + ArchipelagoOptions.getExtraContentLevels();
+                    }
                 };
         // Step 2: Set goal objective
         goalObjective = switch (ArchipelagoOptions.getGoalType()) {
             case LEVEL -> "";
             case DUNGEON -> ArchipelagoOptions.getGoalDungeon();
             case QUEST -> ArchipelagoOptions.getGoalQuest();
+            case RAID -> ArchipelagoOptions.getGoalRaid();
         };
         // Step 3: Iterate through all regions and update state
         for (Region region : regions.values()) {

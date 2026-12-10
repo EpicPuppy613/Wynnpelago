@@ -22,6 +22,9 @@ public class ArchipelagoOptions {
     private static String goalQuest = "";
 
     @Getter
+    private static String goalRaid = "";
+
+    @Getter
     private static int extraContentLevels = 0;
 
     // -- Region Lock --
@@ -180,7 +183,8 @@ public class ArchipelagoOptions {
     public enum GoalType {
         LEVEL(0),
         DUNGEON(1),
-        QUEST(2);
+        QUEST(2),
+        RAID(3);
 
         private final int id;
 

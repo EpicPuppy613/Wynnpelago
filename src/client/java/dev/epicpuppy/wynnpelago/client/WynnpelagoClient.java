@@ -93,8 +93,14 @@ public class WynnpelagoClient implements ClientModInitializer {
                     return;
                 }
             }
-            if (ArchipelagoOptions.getGoalType() == ArchipelagoOptions.GoalType.QUEST) {
+            else if (ArchipelagoOptions.getGoalType() == ArchipelagoOptions.GoalType.QUEST) {
                 if (Objects.equals(location, ArchipelagoOptions.getGoalQuest())) {
+                    client.setGameState(ClientStatus.CLIENT_GOAL);
+                    return;
+                }
+            }
+            else if (ArchipelagoOptions.getGoalType() == ArchipelagoOptions.GoalType.RAID) {
+                if (Objects.equals(location, ArchipelagoOptions.getGoalRaid())) {
                     client.setGameState(ClientStatus.CLIENT_GOAL);
                     return;
                 }
