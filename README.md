@@ -11,7 +11,7 @@ Wynncraft is a MMORPG featuring a completely custom abilities and combat system,
 
 ## Setup
 
-A full setup guide can be found on the [GitHub](https://github.com/EpicPuppy613/Wynnpelago/wiki/Setup).
+A full setup guide can be found at https://github.com/EpicPuppy613/Wynnpelago/wiki/Setup.
 
 ## Feature Highlights
 
