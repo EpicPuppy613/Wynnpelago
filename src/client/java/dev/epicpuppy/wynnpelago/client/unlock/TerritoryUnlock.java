@@ -2,7 +2,7 @@ package dev.epicpuppy.wynnpelago.client.unlock;
 
 import com.wynntils.core.components.Handlers;
 import com.wynntils.core.components.Models;
-import com.wynntils.models.territories.profile.TerritoryProfile;
+import com.wynntils.models.territories.TerritoryInfo;
 import dev.epicpuppy.wynnpelago.client.WynnpelagoClient;
 import dev.epicpuppy.wynnpelago.client.archipelago.ArchipelagoOptions;
 import java.util.HashSet;
@@ -94,7 +94,7 @@ public class TerritoryUnlock {
     private void onEndTick(Minecraft client) {
         if (client.player == null || --cooldownTicks > 0 || !WynnpelagoClient.enabled) return;
         if (client.player.getPosition(0).distanceTo(CLASS_LOAD_POSITION) < 5) return;
-        TerritoryProfile territory = Models.Territory.getTerritoryProfileForPosition(client.player.position());
+        TerritoryInfo territory = Models.Territory.getApiTerritoryInfoForPosition(client.player.position());
         if (territory == null) {
             countdownTicks = 0;
             currentTerritory = "";

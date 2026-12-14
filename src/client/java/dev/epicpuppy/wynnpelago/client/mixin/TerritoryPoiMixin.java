@@ -3,7 +3,6 @@ package dev.epicpuppy.wynnpelago.client.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.wynntils.models.territories.TerritoryInfo;
-import com.wynntils.models.territories.profile.TerritoryProfile;
 import com.wynntils.services.map.pois.TerritoryPoi;
 import com.wynntils.utils.colors.CustomColor;
 import dev.epicpuppy.wynnpelago.client.WynnpelagoClient;
@@ -23,7 +22,7 @@ public class TerritoryPoiMixin {
     @ModifyVariable(method = "renderAt", at = @At(value = "LOAD", ordinal = 0), name = "colors")
     private List<CustomColor> changeColor(List<CustomColor> colors) {
         if (!WynnpelagoClient.enabled) return colors;
-        TerritoryProfile territory = ((TerritoryPoiAccessor) this).wynnpelago$getTerritoryProfile();
+        TerritoryInfo territory = ((TerritoryPoiAccessor) this).wynnpelago$getTerritoryInfo();
         Region region = ContentService.getRegion(territory.getName());
         if (region == null) {
             return List.of(RegionState.DISABLED.getColor());
@@ -51,7 +50,7 @@ public class TerritoryPoiMixin {
     @ModifyVariable(method = "renderAt", at = @At(value = "LOAD", ordinal = 0), name = "mapText")
     private String changeMapText(String mapText) {
         if (!WynnpelagoClient.enabled) return mapText;
-        TerritoryProfile territory = ((TerritoryPoiAccessor) this).wynnpelago$getTerritoryProfile();
+        TerritoryInfo territory = ((TerritoryPoiAccessor) this).wynnpelago$getTerritoryInfo();
         return Arrays.stream(territory.getName().split(" "))
                 .map((s) -> s.substring(0, 1))
                 .collect(Collectors.joining());

@@ -15,16 +15,16 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.wynntils.core.components.Managers;
 import com.wynntils.core.components.Models;
-import com.wynntils.models.territories.profile.TerritoryProfile;
+import com.wynntils.models.territories.TerritoryInfo;
 import com.wynntils.services.map.pois.TerritoryPoi;
 import com.wynntils.utils.mc.type.PoiLocation;
 import dev.epicpuppy.wynnpelago.Wynnpelago;
 import dev.epicpuppy.wynnpelago.client.WynnpelagoClient;
 import dev.epicpuppy.wynnpelago.client.compat.WynnpelagoFeature;
 import dev.epicpuppy.wynnpelago.client.unlock.TerritoryUnlock;
+import java.util.Collection;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
-import java.util.Set;
 import lombok.Getter;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
@@ -101,12 +101,12 @@ public class TerritoryBorderRenderer {
         }
 
         boolean rendered = false;
-        Set<TerritoryPoi> territories = Models.Territory.getTerritoryPois();
+        Collection<TerritoryPoi> territories = Models.Territory.getTerritoryPois();
         for (TerritoryPoi territory : territories) {
             if (TerritoryUnlock.unlockedTerritories.contains(territory.getName())) continue;
             PoiLocation loc = territory.getLocation();
             if (playerPos.distanceTo(new Vec3(loc.getX(), playerPos.y, loc.getZ())) > RENDER_DISTANCE) continue;
-            TerritoryProfile territoryProfile = territory.getTerritoryProfile();
+            TerritoryInfo territoryProfile = territory.getTerritoryInfo();
             renderTerritoryOutline(
                     matrices.last(),
                     buffer,

@@ -82,7 +82,7 @@ public class WynnpelagoCommand {
                             .append(Component.literal("Territory already unlocked")
                                     .withStyle(ChatFormatting.RED)));
             return 0;
-        } else if (Models.Territory.getTerritoryProfile(territory) == null) {
+        } else if (Models.Territory.getApiTerritoryInfo(territory) == null) {
             context.getSource()
                     .sendError(WynnpelagoClient.getWPPrefix()
                             .append(Component.literal("Unknown territory").withStyle(ChatFormatting.RED)));

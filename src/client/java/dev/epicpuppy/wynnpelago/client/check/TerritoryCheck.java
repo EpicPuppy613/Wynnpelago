@@ -1,7 +1,7 @@
 package dev.epicpuppy.wynnpelago.client.check;
 
 import com.wynntils.core.components.Models;
-import com.wynntils.models.territories.profile.TerritoryProfile;
+import com.wynntils.models.territories.TerritoryInfo;
 import dev.epicpuppy.wynnpelago.Wynnpelago;
 import dev.epicpuppy.wynnpelago.client.WynnpelagoClient;
 import dev.epicpuppy.wynnpelago.client.unlock.TerritoryUnlock;
@@ -25,7 +25,7 @@ public class TerritoryCheck {
 
     private void onEndTick(Minecraft client) {
         if (client.player == null || !WynnpelagoClient.enabled) return;
-        TerritoryProfile territory = Models.Territory.getTerritoryProfileForPosition(client.player.position());
+        TerritoryInfo territory = Models.Territory.getApiTerritoryInfoForPosition(client.player.position());
         if (territory == null || Objects.equals(territory.getName(), currentTerritory)) return;
         currentTerritory = territory.getName();
         if (!TerritoryUnlock.unlockedTerritories.contains(currentTerritory)
