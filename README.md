@@ -11,41 +11,12 @@ Wynncraft is a MMORPG featuring a completely custom abilities and combat system,
 
 ## Setup
 
-This mod is for the Fabric mod loader version 0.19.1+ and Minecraft version 1.21.11.
-This mod also requires [Wynntils](https://modrinth.com/mod/wynntils) and [Fabric API](https://modrinth.com/mod/fabric-api) as dependencies.
+A full setup guide can be found on the [GitHub](https://github.com/EpicPuppy613/Wynnpelago/wiki/Setup).
 
-### Connecting to Archipelago
-
-1. Download and install the Wynnpelago mod from [Modrinth](https://modrinth.com/mod/wynnpelago) (or [releases](https://github.com/EpicPuppy613/Wynnpelago/releases)). The mod requires Fabric loader 0.19.1+ and Minecraft 1.21.11.
-2. Log in to Wynncraft. Wynntils should provide a button to do this from the main menu.
-3. Create a new character. Ironman mode is recommended, but not required.
-4. The tutorial is optional; run `/skiptutorial` to skip it.
-5. Run `/archipelago connect <host> <port> <slot> [password]` to connect to an Archipelago server.
-
-If you are playing in a multiworld, and are not the one hosting, contact whoever's hosting and ask them for instructions.
-If you are hosting the multiworld, or playing solo, follow these instructions:
-
-1. Download the [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases/latest) software
-2. Download the latest [Wynncraft APWorld](https://github.com/EpicPuppy613/Wynncraft-APWorld/releases)
-3. In Archipelago Launcher, import the Wynncraft .apworld
-4. Use the 'Options Creator' tool to choose the randomization options
-5. Move all of the .yaml files of everyone playing into the `Players` directory of your Archipelago install
-6. Use the 'Generate' tool to generate the multiworld
-7. Either upload the multiworld to an online host like https://archipelago.gg (recommended) or host the multiworld yourself
-8. Connect to the multiworld in-game by using the command `/archipelago connect`
-
-A more detailed setup guide for Archipelago can be found on the [Archipelago website](https://archipelago.gg/tutorial/Archipelago/setup_en).
-
-### Wynncraft Guild
-
-The level cap requires being in a Wynncraft guild to function properly.
-The entire randomizer is still 100% playable without being in a guild.
-If you want a guild to join for playing Archipelago, see the linked [message](https://discord.com/channels/731205301247803413/1492950679638118481/1498542346407776316) on the Archipelago discord.
-
-## Features
+## Feature Highlights
 
 This list uses the following definitions of items and checks:
-- A check is where a single, random item is rewarded.
+- A location (or check) is where a single, random item is rewarded.
 - An item is a single additional feature or thing that is unlocked in Wynncraft.
 
 **Region Lock**
@@ -58,6 +29,11 @@ This list uses the following definitions of items and checks:
 - The limit increases with items
 - Note: This is done using Wynncraft's guild experience feature. You will need to be in a Wynncraft guild for this feature to function properly.
 
+**Gear Lock**
+- The types of gear you can use are limited
+- This is done though a "gear level cap" that can be increased with items
+- There are potentially multiple different caps, each increased independently, depending on your options
+
 **Questsanity**
 - Completion of a quest gives a check
 - Completion of a mini-quest gives a check
@@ -68,6 +44,8 @@ This list uses the following definitions of items and checks:
 
 **Dungeonsanity**
 - Completion of a dungeon for the first time gives a check
+
+A more complete list of features is WIP.
 
 ## Commands
 
@@ -86,8 +64,4 @@ Wynnpelago uses Wynntils to provide a few convenience features while playing Arc
 Regions in red are not accessible to the player.
 - **Territory Map**: The guild map (J) will show all regions and what regions they connect to.
   - The randomizer will ensure the entire game is beatable by staying within territories connected to Ragni.
-
-## Legal Note
-
-Mod Icon is derivative work by EpicPuppy613 of original by Krista Corkos and Christopher Wilson, originally licensed under Attribution-NonCommercial 4.0 International.
-([full license](https://creativecommons.org/licenses/by-nc/4.0/))
+- **Levels Overlay**: An overlay on your screen showing your current max levels with the items you have.
