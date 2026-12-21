@@ -10,6 +10,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.wynntils.core.components.Models;
 import dev.epicpuppy.wynnpelago.Wynnpelago;
 import dev.epicpuppy.wynnpelago.client.WynnpelagoClient;
+import dev.epicpuppy.wynnpelago.client.archipelago.ArchipelagoOptions;
 import dev.epicpuppy.wynnpelago.client.check.ContentCheck;
 import dev.epicpuppy.wynnpelago.client.check.LevelCheck;
 import dev.epicpuppy.wynnpelago.client.services.TrapService;
@@ -48,6 +49,11 @@ public class WynnpelagoCommand {
         context.getSource()
                 .sendFeedback(
                         WynnpelagoClient.getWPPrefix().append(Component.literal("Wynnpelago v" + Wynnpelago.VERSION)));
+        if (WynnpelagoClient.enabled) {
+            context.getSource()
+                    .sendFeedback(WynnpelagoClient.getWPPrefix()
+                            .append(Component.literal("APWorld v" + ArchipelagoOptions.getWorldVersion())));
+        }
         return 1;
     }
 
