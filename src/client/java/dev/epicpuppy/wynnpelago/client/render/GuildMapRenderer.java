@@ -153,7 +153,7 @@ public class GuildMapRenderer {
                     case LOCKED ->
                         lines.add(Component.literal("Locked")
                                 .withColor(RegionState.INACCESSIBLE.getColor().asInt()));
-                    case INACCESSIBLE ->
+                    case GATED, INACCESSIBLE ->
                         lines.add(Component.literal("Unlocked, Inaccessible")
                                 .withColor(RegionState.HAS_IN_LOGIC.getColor().asInt()));
                     case ACCESSIBLE, HAS_IN_LOGIC, HAS_AVAILABLE ->
@@ -172,6 +172,10 @@ public class GuildMapRenderer {
                                 .withColor(RegionState.KEY.getColor().asInt()));
                         lines.add(Component.literal("Access might increase the in logic level")
                                 .withStyle(ChatFormatting.GRAY));
+                    } else if (state == RegionState.GATED) {
+                        lines.add(Component.literal("Level Gated")
+                                .withColor(RegionState.GATED.getColor().asInt()));
+                        lines.add(Component.literal("Your region access level is too low for this region").withStyle(ChatFormatting.GRAY));
                     }
                 }
 

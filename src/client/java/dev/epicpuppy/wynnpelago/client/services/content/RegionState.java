@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 public enum RegionState {
     DISABLED(ApTrackerFeature::getDisabledColor),
     LOCKED(ApTrackerFeature::getLockedColor),
+    GATED(ApTrackerFeature::getGatedColor),
     INACCESSIBLE(ApTrackerFeature::getInaccessibleColor),
     ACCESSIBLE(ApTrackerFeature::getAccessibleColor),
     HAS_IN_LOGIC(ApTrackerFeature::getInLogicColor),

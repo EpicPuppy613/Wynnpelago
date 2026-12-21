@@ -8,6 +8,8 @@
     "feature.wynntils.apTracker.description": "Configuration for the map tracker screen",
     "feature.wynntils.apTracker.disabledColor.description": "Color when not included in the randomizer",
     "feature.wynntils.apTracker.disabledColor.name": "Disabled Color",
+    "feature.wynntils.apTracker.gatedColor.description": "Color when unlocked, but the in logic level is too low",
+    "feature.wynntils.apTracker.gatedColor.name": "Gated Color",
     "feature.wynntils.apTracker.goalColor.description": "Color when containing the goal",
     "feature.wynntils.apTracker.goalColor.name": "Goal Color",
     "feature.wynntils.apTracker.inLogicColor.description": "Color when in logic, but at a higher level",

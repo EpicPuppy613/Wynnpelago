@@ -15,6 +15,9 @@ public class ApTrackerFeature extends Feature {
     private final Config<CustomColor> lockedColor = new Config<>(CustomColor.fromInt(0x888888));
 
     @Persisted
+    private final Config<CustomColor> gatedColor = new Config<>(CustomColor.fromInt(0x880000));
+
+    @Persisted
     private final Config<CustomColor> inaccessibleColor = new Config<>(CustomColor.fromInt(0xff4444));
 
     @Persisted
@@ -46,6 +49,10 @@ public class ApTrackerFeature extends Feature {
 
     public CustomColor getLockedColor() {
         return lockedColor.get();
+    }
+
+    public CustomColor getGatedColor() {
+        return gatedColor.get();
     }
 
     public CustomColor getInaccessibleColor() {
