@@ -51,7 +51,7 @@ public class Region {
             return RegionState.LOCKED;
         }
         if (!accessible) {
-            if (ContentService.getEffectiveMaxLevel() < level) {
+            if (ContentService.getRegionAccessLevel() < level) {
                 return RegionState.GATED;
             }
             return RegionState.INACCESSIBLE;

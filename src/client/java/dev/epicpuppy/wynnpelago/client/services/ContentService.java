@@ -69,6 +69,9 @@ public class ContentService {
     private static boolean cappedByGear = false;
 
     @Getter
+    private static boolean cappedByAccess = false;
+
+    @Getter
     private static String goalObjective = "";
 
     /**
@@ -228,6 +231,7 @@ public class ContentService {
         keyRegions.clear();
         keyLocations.clear();
         cappedByGear = false;
+        cappedByAccess = false;
 
         List<GearUnlock.Type> gearTypes = new ArrayList<>();
         if (ArchipelagoOptions.getGearLockMode() == ArchipelagoOptions.GearLockMode.UNIFIED) {
@@ -301,6 +305,7 @@ public class ContentService {
                 }
             }
             if (failed) {
+                cappedByAccess = true;
                 break;
             }
         }
@@ -341,7 +346,7 @@ public class ContentService {
             }
             if (location.getType() == DataType.TERRITORY) {
                 location.setAccessible(regionAccessLevel >= location.getLevel());
-                location.setAvailable(regionAccessLevel >= location.getLevel());
+                location.setAvailable(LevelService.getLevel() + ArchipelagoOptions.getEarlyTerritoryLevels() >= location.getLevel() && location.isAccessible());
             } else if (location.getType() == DataType.LEVEL) {
                 location.setAccessible(effectiveMaxLevel >= location.getLevel());
                 location.setAvailable(effectiveMaxLevel >= location.getLevel());

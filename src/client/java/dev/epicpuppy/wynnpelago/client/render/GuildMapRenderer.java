@@ -78,6 +78,19 @@ public class GuildMapRenderer {
                             HorizontalAlignment.LEFT,
                             VerticalAlignment.TOP,
                             TextShadow.OUTLINE);
+        } else if (ContentService.isCappedByAccess()) {
+            Component accessCap = Component.literal("Limited by your access to key regions")
+                    .withColor(RegionState.KEY.getColor().asInt());
+            FontRenderer.getInstance()
+                    .renderText(
+                            guiGraphics,
+                            StyledText.fromComponent(accessCap),
+                            renderXOffset,
+                            renderYOffset + 20,
+                            CommonColors.WHITE,
+                            HorizontalAlignment.LEFT,
+                            VerticalAlignment.TOP,
+                            TextShadow.OUTLINE);
         }
 
         List<Location> additionalLocations = ContentService.getRegionless().stream()
