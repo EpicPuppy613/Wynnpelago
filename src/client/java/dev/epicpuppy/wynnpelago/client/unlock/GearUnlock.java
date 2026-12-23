@@ -62,6 +62,10 @@ public class GearUnlock {
         maxArmorLevel = new GearLevel(level);
         maxAccessoryLevel = new GearLevel(level);
         maxWeaponLevel = new GearLevel(level);
+        maxGearRarity = 0;
+        maxArmorRarity = 0;
+        maxAccessoryRarity = 0;
+        maxWeaponRarity = 0;
     }
 
     public static void processIncrease(String item) {
