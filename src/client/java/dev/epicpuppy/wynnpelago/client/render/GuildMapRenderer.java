@@ -188,7 +188,8 @@ public class GuildMapRenderer {
                     } else if (state == RegionState.GATED) {
                         lines.add(Component.literal("Level Gated")
                                 .withColor(RegionState.GATED.getColor().asInt()));
-                        lines.add(Component.literal("Your region access level is too low for this region").withStyle(ChatFormatting.GRAY));
+                        lines.add(Component.literal("Your region access level is too low for this region")
+                                .withStyle(ChatFormatting.GRAY));
                     }
                 }
 

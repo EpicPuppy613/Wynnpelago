@@ -346,7 +346,9 @@ public class ContentService {
             }
             if (location.getType() == DataType.TERRITORY) {
                 location.setAccessible(regionAccessLevel >= location.getLevel());
-                location.setAvailable(LevelService.getLevel() + ArchipelagoOptions.getEarlyTerritoryLevels() >= location.getLevel() && location.isAccessible());
+                location.setAvailable(
+                        LevelService.getLevel() + ArchipelagoOptions.getEarlyTerritoryLevels() >= location.getLevel()
+                                && location.isAccessible());
             } else if (location.getType() == DataType.LEVEL) {
                 location.setAccessible(effectiveMaxLevel >= location.getLevel());
                 location.setAvailable(effectiveMaxLevel >= location.getLevel());
