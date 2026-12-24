@@ -7,6 +7,7 @@ public record SlotData(
         @SerializedName("goal_level") int goalLevel,
         @SerializedName("goal_dungeon") String goalDungeon,
         @SerializedName("goal_quest") String goalQuest,
+        @SerializedName("goal_raid") String goalRaid,
         @SerializedName("extra_content_levels") int extraContentLevels,
 
         @SerializedName("region_lock_mode") int regionLockMode,

@@ -132,6 +132,7 @@ public class ArchipelagoOptions {
         goalLevel = data.goalLevel();
         goalDungeon = data.goalDungeon();
         goalQuest = data.goalQuest();
+        goalRaid = data.goalRaid();
         extraContentLevels = data.extraContentLevels();
 
         // Region Lock
