@@ -88,7 +88,6 @@ dependencies {
     modRuntimeOnly "maven.modrinth:l6YH9Als:gonLOAU1"
 
     include(implementation "io.github.archipelagomw:Java-Client:0.2.1")
-    include(implementation "com.google.code.gson:gson:2.13.2")
     include(implementation "org.java-websocket:Java-WebSocket:1.6.0")
     include(implementation "org.apache.httpcomponents.client5:httpclient5:5.5.1")
     include(implementation "org.apache.httpcomponents.core5:httpcore5:5.3.6")
