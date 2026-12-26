@@ -33,9 +33,6 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 public class ContentService {
-    private static final Identifier FALLBACK_DATA_FILE =
-            Identifier.fromNamespaceAndPath(Wynnpelago.MOD_ID, "data/0.5.0.csv");
-
     private static final List<LevelRuleEntry> levelRules = new ArrayList<>();
     private static final List<AccessRuleEntry> accessRules = new ArrayList<>();
     private static final Set<Integer> levelRuleLevels = new HashSet<>();
@@ -274,6 +271,8 @@ public class ContentService {
                     continue;
                 }
 
+                List<Region> keyRegionCandidates = new ArrayList<>();
+
                 boolean valid = false;
                 for (String regionName : rule.getRegions()) {
                     if (regionName.isBlank()) {
@@ -283,9 +282,11 @@ public class ContentService {
                     Region region = ContentService.getRegion(regionName);
                     valid |= region.isAccessible();
                     if (!region.isAccessible()) {
-                        keyRegions.add(region);
+                        keyRegionCandidates.add(region);
                     }
                 }
+
+                List<Location> keyLocationCandidates = new ArrayList<>();
 
                 for (String prereq : rule.getPrereqs()) {
                     if (prereq.isBlank()) {
@@ -295,12 +296,14 @@ public class ContentService {
                     Location location = locations.get(prereq);
                     valid |= location.isAccessible();
                     if (!location.isAccessible()) {
-                        keyLocations.add(location);
+                        keyLocationCandidates.add(location);
                     }
                 }
 
                 if (!valid) {
                     maxLogicalLevel = i - 1;
+                    keyRegions.addAll(keyRegionCandidates);
+                    keyLocations.addAll(keyLocationCandidates);
                     failed = true;
                 }
             }
@@ -380,11 +383,7 @@ public class ContentService {
         Identifier id = Identifier.fromNamespaceAndPath(Wynnpelago.MOD_ID, path);
         Optional<Resource> resource = manager.getResource(id);
         if (resource.isEmpty()) {
-            Wynnpelago.LOGGER.warn("Failed to load versioned data file");
-            resource = manager.getResource(FALLBACK_DATA_FILE);
-            if (resource.isEmpty()) {
-                throw new RuntimeException("Could not find load fallback data file");
-            }
+            throw new RuntimeException("Failed to load versioned data file");
         }
 
         entries.clear();
