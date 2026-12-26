@@ -1,7 +1,10 @@
 package dev.epicpuppy.wynnpelago.client;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.wynntils.core.WynntilsMod;
 import com.wynntils.utils.mc.McUtils;
+import dev.epicpuppy.wynnpelago.Wynnpelago;
 import dev.epicpuppy.wynnpelago.client.archipelago.ArchipelagoClient;
 import dev.epicpuppy.wynnpelago.client.archipelago.ArchipelagoOptions;
 import dev.epicpuppy.wynnpelago.client.check.ContentCheck;
@@ -23,7 +26,14 @@ import dev.epicpuppy.wynnpelago.client.unlock.GearUnlock;
 import dev.epicpuppy.wynnpelago.client.unlock.LevelUnlock;
 import dev.epicpuppy.wynnpelago.client.unlock.TerritoryUnlock;
 import io.github.archipelagomw.ClientStatus;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Queue;
 import net.fabricmc.api.ClientModInitializer;
@@ -35,6 +45,10 @@ import net.minecraft.network.chat.MutableComponent;
 
 public class WynnpelagoClient implements ClientModInitializer {
     public static ArchipelagoClient client;
+
+    private static final URI CONTENT_UPDATE_SOURCE = URI.create(
+            "https://raw.githubusercontent.com/EpicPuppy613/Wynnpelago/refs/heads/main/data/content-update.json");
+    private static final Map<String, String> CONTENT_UPDATES = new HashMap<>();
 
     private static final LevelService LEVEL_SERVICE = new LevelService();
     private static final TrapService TRAP_SERVICE = new TrapService();
@@ -85,6 +99,12 @@ public class WynnpelagoClient implements ClientModInitializer {
     }
 
     public static void sendCheck(String location) {
+        String updated = CONTENT_UPDATES.getOrDefault(location, null);
+        if (updated != null) {
+            Wynnpelago.LOGGER.info("Content Update: {}", updated);
+            sendCheck(updated);
+        }
+
         if (client != null && client.isConnected()) {
             ContentService.checkLocation(location);
             if (ArchipelagoOptions.getGoalType() == ArchipelagoOptions.GoalType.DUNGEON) {
@@ -192,6 +212,17 @@ public class WynnpelagoClient implements ClientModInitializer {
         KILL_TRAP.init();
 
         TERRITORY_BORDER_RENDERER.init();
+
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            HttpRequest request =
+                    HttpRequest.newBuilder().uri(CONTENT_UPDATE_SOURCE).build();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            Map<String, String> contentUpdateData = new Gson().fromJson(response.body(), new TypeToken<>() {});
+            CONTENT_UPDATES.putAll(contentUpdateData);
+            Wynnpelago.LOGGER.info("Loaded {} content updates", CONTENT_UPDATES.size());
+        } catch (Exception e) {
+            Wynnpelago.LOGGER.warn("Failed to fetch content updates file");
+        }
 
         WynnpelagoCommand.register();
         ArchipelagoCommand.register();
